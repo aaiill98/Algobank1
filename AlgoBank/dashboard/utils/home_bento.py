@@ -98,7 +98,8 @@ _CSS = """
 }
 @media (prefers-reduced-motion:reduce){ .bn-stat,.bn-card,.bn-step,.bn-m,.bn-tile,.bn-about .pic{ animation:none !important; } }
 @media (max-width:1000px){ .bn-stats,.bn-about,.bn-sim{ grid-template-columns:1fr; } .bn-steps,.bn-models,.bn-tiles{ grid-template-columns:repeat(2,1fr); }
-  .bn-step::after{ display:none; } .bn-hero .txt{ padding:28px 22px; } }
+  .bn-step::after{ display:none; } .bn-hero .txt{ padding:28px 22px; }
+  .bn-hero::before{ left:0; aspect-ratio:auto; background:linear-gradient(rgba(11,27,48,.88),rgba(11,27,48,.88)),url(__HERO__) center/cover no-repeat; } }
 """
 
 
