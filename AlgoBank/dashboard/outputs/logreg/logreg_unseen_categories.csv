@@ -1,0 +1,5 @@
+column,segment,categories_not_in_train,rows,share_of_segment_%
+month,calibration,"apr, dec, feb, jan, mar",3931,86.95
+month,validation,apr,2530,55.96
+month,test,"apr, dec, feb, jan, mar, sep",1793,19.83
+poutcome,test,unknown,5,0.06

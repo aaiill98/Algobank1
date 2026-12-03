@@ -1,0 +1,17 @@
+feature,roc_auc_drop_mean,roc_auc_drop_std
+month,0.1372,0.0062
+day,0.0582,0.0046
+balance,0.0092,0.0024
+job,0.0053,0.0005
+poutcome,0.0036,0.0016
+previously_contacted,0.0036,0.0005
+marital,0.0024,0.0021
+pdays,0.001,0.0015
+campaign,0.0008,0.0003
+loan,0.0006,0.0002
+contact,0.0002,0.0011
+previous,-0.0001,0.0008
+default,-0.0001,0.0002
+age,-0.0014,0.0004
+education,-0.0029,0.0004
+housing,-0.0042,0.0006

@@ -1,0 +1,6 @@
+Metric,Model Selection,Random Selection
+Customers Contacted,1808,1808
+Subscribers Captured,875,571.01
+Recall@20%,30.64%,19.99%
+Precision@20%,48.40%,31.58%
+Lift@20%,1.5324x,1.0000x

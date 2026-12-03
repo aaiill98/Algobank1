@@ -1,0 +1,47 @@
+{
+  "model": "CatBoost",
+  "features": [
+    "age",
+    "balance",
+    "day",
+    "campaign",
+    "pdays",
+    "previous",
+    "previously_contacted",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome"
+  ],
+  "random_state": 42,
+  "split_rows": [
+    27126,
+    4521,
+    4521,
+    9043
+  ],
+  "grid_size": 32,
+  "selected_params": {
+    "depth": 6,
+    "iterations": 300,
+    "l2_leaf_reg": 10.0,
+    "learning_rate": 0.03,
+    "random_strength": 1.0
+  },
+  "calibration": "Sigmoid",
+  "threshold": 0.10876048093803692,
+  "call_budget": 0.2,
+  "library_versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0",
+    "catboost": "1.2.10"
+  }
+}

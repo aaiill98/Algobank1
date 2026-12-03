@@ -1,0 +1,9 @@
+setting,yes_rate_test,roc_auc,pr_auc,top10%_capture
+"Logistic Regression: random split (balanced, raw)",0.117,0.772,0.4095,0.4149
+Logistic Regression: temporal test (final),0.3158,0.6474,0.4219,0.1418
+"Random Forest: random split (tuned, raw, from notebook 06)",0.117,0.7732,0.4016,0.3989
+Random Forest: temporal test (final),0.3158,0.6324,0.4195,0.1541
+"Gradient Boosting: random split (tuned, raw, from notebook 07)",0.117,0.7975,0.443,0.4367
+Gradient Boosting: temporal test (final),0.3158,0.6766,0.4547,0.1583
+"CatBoost: random split (tuned, raw)",0.117,0.7991,0.4475,0.4452
+CatBoost: temporal test (final),0.3158,0.6887,0.4533,0.152

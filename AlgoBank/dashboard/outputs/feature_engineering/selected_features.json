@@ -1,0 +1,9 @@
+{
+  "groups": [
+    "previous"
+  ],
+  "drop": [],
+  "rule": "avg validation ROC-AUC gain >= 0.002 (safe) / 0.005 (risky) and forward-chaining gain >= 0, over LR and HGB",
+  "forced": false,
+  "protocol": "features tested on train/validation and forward-chaining inside train; test not used"
+}

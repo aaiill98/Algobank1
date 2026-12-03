@@ -1,0 +1,14 @@
+,,brier,roc_auc,pr_auc,top20%_capture,mean_pred,actual_rate,top10%_capture
+validation (selection),CatBoost + Raw,0.1381,0.6754,0.2678,0.4401,0.2503,0.1312,
+validation (selection),CatBoost + Sigmoid,0.1136,0.6754,0.2678,0.4401,0.0832,0.1312,
+validation (selection),CatBoost + Isotonic,0.1136,0.6579,0.232,0.4401,0.0773,0.1312,
+validation (selection),Constant (train base rate),0.1205,0.5,0.1312,0.2,0.0504,0.1312,
+"test (final, once)",Logistic Regression: Balanced + Sigmoid (baseline),0.2569,0.6474,0.4219,0.2945,0.1033,0.3158,0.1418
+"test (final, once)",Logistic Regression: Balanced raw,0.2366,0.6474,0.4219,0.2945,0.4303,0.3158,0.1418
+"test (final, once)",Random Forest: tuned + Sigmoid,0.2586,0.6324,0.4195,0.2896,0.0965,0.3158,0.1541
+"test (final, once)",Random Forest: tuned raw,0.2766,0.6324,0.4195,0.2896,0.0628,0.3158,0.1541
+"test (final, once)",Gradient Boosting: tuned + Sigmoid,0.258,0.6766,0.4547,0.3123,0.0926,0.3158,0.1583
+"test (final, once)",Gradient Boosting: tuned raw,0.2759,0.6766,0.4547,0.3123,0.0591,0.3158,0.1583
+"test (final, once)",CatBoost: tuned + Sigmoid,0.2694,0.6887,0.4533,0.3064,0.0733,0.3158,0.152
+"test (final, once)",CatBoost: tuned raw,0.23,0.6887,0.4533,0.3064,0.1795,0.3158,0.152
+"test (final, once)",Constant (train base rate),0.2865,0.5,0.3158,0.2,0.0504,0.3158,0.1

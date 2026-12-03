@@ -1,0 +1,11 @@
+flag,group,train: share_%,train: yes_rate_1_%,train: yes_rate_0_%,train: ratio,validation: share_%,validation: yes_rate_1_%,validation: yes_rate_0_%,validation: ratio,same direction
+is_senior,age,1.5,5.6,5.0,1.12,2.7,38.7,12.4,3.12,True
+is_young,age,1.8,7.0,5.0,1.4,3.8,19.0,12.9,1.47,True
+neg_balance,balance,9.9,4.2,5.1,0.82,7.5,7.1,13.6,0.52,True
+many_calls,campaign,12.9,4.7,5.1,0.93,3.4,7.1,13.3,0.53,True
+no_loans,loans,35.6,5.5,4.8,1.14,18.9,33.8,8.3,4.08,True
+prev_success,previous,0.1,13.2,5.0,2.62,2.9,45.7,12.2,3.76,True
+prev_failed,previous,2.1,3.5,5.1,0.68,27.4,7.0,15.4,0.46,True
+recent_contact,previous,0.1,21.4,5.0,4.26,3.0,40.4,12.3,3.3,True
+success_x_cellular,interactions,0.1,12.1,5.0,2.41,2.7,43.8,12.3,3.57,True
+free_cash,interactions,12.2,7.0,4.8,1.46,8.3,35.2,11.1,3.17,True
