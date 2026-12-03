@@ -219,11 +219,12 @@ _WAVES_CSS = f"""
 [data-testid="stExpandSidebarButton"]{{
   position:fixed !important; top:18px; left:18px; z-index:999990;
   width:50px; height:50px; border-radius:16px !important;
-  background:rgba(14,20,36,.65) !important; border:1px solid rgba(46,230,197,.35) !important; box-shadow:0 0 0 0 rgba(46,230,197,.45);
+  background:rgba(14,20,36,.97) !important; backdrop-filter:blur(8px); border:1px solid rgba(46,230,197,.45) !important; box-shadow:0 0 0 0 rgba(46,230,197,.45);
   animation: hamPulse 2.8s ease-out infinite; transition: transform .25s ease, background .25s ease;
 }}
 [data-testid="stExpandSidebarButton"]:hover{{ transform:scale(1.07); background:rgba(46,230,197,.15) !important; }}
 [data-testid="stExpandSidebarButton"] > span{{ display:none !important; }}
+@media (max-width:700px){{ .modebar-container{{ display:none !important; }} [data-testid="stPageLink"], [data-testid="stPageLink"] a{{ width:100% !important; justify-content:center; }} [data-testid="stMainBlockContainer"]{{ padding-top:5.5rem !important; }} }}
 [data-testid="stExpandSidebarButton"]::before{{
   content:""; position:absolute; left:14px; top:17px; width:22px; height:2.5px; border-radius:2px;
   background:#E6EAF5; box-shadow: 0 7px 0 #2EE6C5, 0 14px 0 #E6EAF5; transition:all .3s ease;
@@ -282,9 +283,9 @@ def _register_plotly_template() -> None:
         colorway=COLORWAY,
         xaxis=dict(automargin=True, gridcolor="rgba(255,255,255,.05)", zeroline=False, linecolor="rgba(255,255,255,.1)"),
         yaxis=dict(automargin=True, gridcolor="rgba(255,255,255,.06)", zeroline=False, linecolor="rgba(255,255,255,0)"),
-        legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h", y=1.0, yanchor="bottom", x=0, title_text=""),
+        legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h", y=-0.2, yanchor="top", x=0, title_text=""),
         hoverlabel=dict(bgcolor="#0E1424", bordercolor=TEAL, font=dict(color="#fff")),
-        margin=dict(l=24, r=24, t=76, b=52),
+        margin=dict(l=24, r=24, t=64, b=96),
         bargap=0.28,
     )
     t.data.bar = [go.Bar(marker=dict(line=dict(width=0), cornerradius=8))]
@@ -519,7 +520,7 @@ def kpi_row(items: list[dict], height: int = 150) -> None:
         f"""
 <html><head><style>
 body{{margin:0;background:transparent;font-family:'Segoe UI',system-ui,sans-serif;}}
-.row{{display:grid;grid-template-columns:repeat({len(items)},1fr);gap:14px;padding:4px 2px 18px;}}
+.row{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:4px 2px 18px;}}
 .card{{position:relative;overflow:hidden;padding:18px 20px;border-radius:20px;background:rgba(12,16,28,.9);
   border:1px solid rgba(255,255,255,.09);opacity:0;transform:translateY(16px);
   animation:in .8s cubic-bezier(.2,.7,.2,1) forwards;transition:transform .35s, box-shadow .35s, border-color .35s;}}
@@ -529,7 +530,7 @@ body{{margin:0;background:transparent;font-family:'Segoe UI',system-ui,sans-seri
 @keyframes in{{to{{opacity:1;transform:none}}}}
 @keyframes float{{50%{{transform:translate(-14px,12px) scale(1.15)}}}}
 .lab{{color:#A8B1C9;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;}}
-.val{{font-family:'Space Grotesk','Segoe UI Semibold','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:2.3rem;color:#F4F7FF;margin-top:6px;}}
+.val{{font-family:'Space Grotesk','Segoe UI Semibold','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:clamp(1.7rem,6vw,2.3rem);color:#F4F7FF;margin-top:6px;}}
 .sub{{font-size:.88rem;color:var(--c);margin-top:3px;}}
 .line{{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--c),transparent);
   animation:grow 1.6s .3s cubic-bezier(.2,.7,.2,1) forwards;}}
@@ -545,6 +546,8 @@ items.forEach((it,i)=>{{const c=document.createElement('div');c.className='card'
   r.appendChild(c);const el=c.querySelector('.val');const t0=performance.now()+i*90,d=1400;
   const tick=n=>{{const p=Math.min(Math.max((n-t0)/d,0),1),e=1-Math.pow(1-p,4);el.textContent=f(it.value*e,it.fmt);if(p<1)requestAnimationFrame(tick);}};
   requestAnimationFrame(tick);}});
+const fit=()=>{{try{{const h=document.getElementById('r').getBoundingClientRect().height+26;const fe=window.frameElement;if(fe){{fe.style.height=h+'px';fe.height=h;let n=fe.parentElement,k=0;while(n&&k<3&&!n.matches('[data-testid="stElementContainer"]')){{n.style.height=h+'px';n=n.parentElement;k++;}}if(n){{n.style.height=h+'px';n.style.minHeight=h+'px';}}}}}}catch(e){{}}}};
+fit(); window.addEventListener('resize',fit); setTimeout(fit,300); setTimeout(fit,1200);
 </script></body></html>""",
         height=height,
     )
