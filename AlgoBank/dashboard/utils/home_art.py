@@ -13,7 +13,8 @@ def uri(name: str) -> str:
     """Image from dashboard/static. Served as a normal file (fast, cached by the browser) when static serving is on,
     otherwise embedded inline so the page still works when the app is started from another folder."""
     try:
-        if st.get_option("server.enableStaticServing"):
+        # On Streamlit Community Cloud the app runs from /mount/src and static files are not reliably served: embed the images.
+        if st.get_option("server.enableStaticServing") and not Path("/mount/src").exists():
             return f"/app/static/{name}"
     except Exception:
         pass
